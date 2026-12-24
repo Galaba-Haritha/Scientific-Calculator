@@ -1,0 +1,32 @@
+# 1. Clone GitHub repository
+git clone <repository-url>
+cd Scientific-Calculator
+
+# 2. Install Python and dependencies
+apt update
+apt install python3 python3-pip python3-venv -y
+
+# 3. Create virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# 4. Install Flask and Gunicorn
+pip install flask gunicorn
+
+# 5. Create Flask application
+nano app.py
+
+# 6. Create templates directory
+mkdir templates
+
+# 7. Create HTML frontend
+nano templates/index.html
+
+# 8. Generate requirements file
+pip freeze > requirements.txt
+
+# 9. Test application
+python3 app.py
+
+# 10. Deploy using Gunicorn
+gunicorn --bind 0.0.0.0:5000 app:app
